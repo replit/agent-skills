@@ -1,0 +1,40 @@
+# Repository Agent Instructions
+
+Use this file as `AGENTS.md` (or merge into `replit.md`) at the root of your repository so Replit Agent and contributors share the same commands, boundaries, and conventions.
+
+## Project Overview
+- **Purpose:** <One-sentence description of what this repository builds>
+- **Primary Stack:** <e.g., TypeScript, Node.js 22, React, PostgreSQL>
+- **Key Directories:**
+  - `src/` — Application source code
+  - `tests/` — Automated unit and integration tests
+  - `docs/adr/` — Architecture Decision Records (if used)
+  - `docs/change-contracts/` — Versioned Change Contracts (if used)
+  - `GLOSSARY.md` — Shared domain terminology (if used)
+
+## Standard Commands
+Replace these with your repository's real commands:
+
+- **Install dependencies:** `npm ci`
+- **Start local dev server:** `npm run dev`
+- **Format / Lint:** `npm run lint`
+- **Typecheck / Build:** `npm run typecheck`
+- **Run a single test file:** `npm test -- <path/to/test>`
+- **Run full test suite:** `npm test`
+- **Database migrations (local):** `npm run db:migrate`
+
+## Architecture & Conventions
+- <Example: Validate all external request payloads at API route boundaries.>
+- <Example: Keep business logic in `src/services/` and HTTP routing thin in `src/routes/`.>
+- <Example: Prefer real local PostgreSQL in integration tests; mock only external HTTP APIs.>
+
+## Git & Pull Request Rules
+- **Default base branch:** `main`
+- **Branch naming:** `feat/<slug>`, `fix/<slug>`, or `chore/<slug>`
+- **PR policy:** Always open pull requests as **draft** first; wait for explicit human confirmation before marking ready or merging.
+- **Scratch artifacts:** Keep ephemeral research memos, screenshots, and HTML walkthroughs in `.scratch/` (which must be in `.gitignore`) and never commit them.
+
+## Security & Data Safety
+- Never commit secrets, API keys, `.env` files, or customer data.
+- Never print raw secret values in logs, PR descriptions, or verification reports.
+- Flag any schema migration, auth change, or public API breaking change explicitly in the PR description.
